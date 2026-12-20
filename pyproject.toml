@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "flexiquiz-mcp"
+version = "0.1.0"
+description = "MCP server for FlexiQuiz: let Claude and other AI assistants read quiz results, find who failed, and manage users, quizzes and groups."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Glendell S. Dia" }]
+requires-python = ">=3.10"
+dependencies = ["mcp>=2.0", "httpx>=0.27"]
+keywords = ["mcp", "model-context-protocol", "flexiquiz", "quiz", "claude", "ai", "lms"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Education",
+]
+
+[project.urls]
+Homepage = "https://github.com/PL0e/flexiquiz-mcp"
+Issues = "https://github.com/PL0e/flexiquiz-mcp/issues"
+
+[project.scripts]
+flexiquiz-mcp = "flexiquiz_mcp.server:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flexiquiz_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
